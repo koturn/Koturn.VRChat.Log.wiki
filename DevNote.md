@@ -1,3 +1,5 @@
+## Class Overview
+
 ```mermaid
 classDiagram
   class IVRCCoreLogEvent { &lt;&lt;interface&gt;&gt; }
