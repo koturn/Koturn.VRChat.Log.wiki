@@ -63,3 +63,26 @@ classDiagram
   click VRCWatcherLogParser href "https://github.com/koturn/Koturn.VRChat.Log/blob/main/Koturn.VRChat.Log/VRCLogWatcher.cs"
   click VRCWatcherExLogParser href "https://github.com/koturn/Koturn.VRChat.Log/blob/main/Koturn.VRChat.Log/VRCExLogWatcher.cs"
 ```
+
+## VRChat log file
+
+### Log file directory
+
+You can find VRChat application log in `%APPDATA%\..\LocalLow\VRChat\VRChat\` (`%UserProfile%\AppData\LocalLow\VRChat\VRChat\`).
+
+In C#, followeing code equivalent to VRChat log directory.
+
+```cs
+var vrchatLogDirPath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData) + "Low", "VRChat", "VRChat");
+```
+
+### Log file name format
+
+An example log file name is `output_log_2025-02-20_22-34-58.txt`.
+The wildcards that match the aforementioned file name are listed in the table below.
+These wildcards can be used for `Directory.GetFiles` and `FileSystemWatcher`.
+
+| Wildcard | Remarks |
+|-|-|
+| `output_log_*.txt` | A rough wildcard that matches the aforementioned file name |
+| `output_log_????-??-??_??-??-??.txt` | The wildcard that takes into account the number of characters in the timestamp portion of the aforementioned file name |
