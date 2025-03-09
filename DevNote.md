@@ -5,6 +5,8 @@ classDiagram
   class IVRCCoreLogEvent { &lt;&lt;interface&gt;&gt; }
   class IVRCExLogEvent { &lt;&lt;interface&gt;&gt; }
 
+  class VRCLogReader
+
   class VRCBaseLogParser { &lt;&lt;abstract&gt;&gt; }
 
   class VRCCoreLogParser { &lt;&lt;abstract&gt;&gt; }
@@ -18,6 +20,8 @@ classDiagram
   class VRCExLogWatcher
   class VRCWatcherLogParser
   class VRCWatcherExLogParser
+
+  VRCBaseLogParser --> VRCLogReader
 
   VRCCoreLogParser --|> VRCBaseLogParser
   VRCCoreExLogParser --|> VRCCoreLogParser
@@ -41,6 +45,9 @@ classDiagram
 
   click IVRCCoreLogEvent href "https://github.com/koturn/Koturn.VRChat.Log/blob/main/Koturn.VRChat.Log/IVRCCoreLogEvent.cs"
   click IVRCExLogEvent href "https://github.com/koturn/Koturn.VRChat.Log/blob/main/Koturn.VRChat.Log/IVRCExLogEvent.cs"
+
+  click VRCLogReader href "https://github.com/koturn/Koturn.VRChat.Log/blob/main/Koturn.VRChat.Log/VRCLogReader.cs"
+
   click VRCBaseLogParser href "https://github.com/koturn/Koturn.VRChat.Log/blob/main/Koturn.VRChat.Log/VRCBaseLogParser.cs"
 
   click VRCCoreLogParser href "https://github.com/koturn/Koturn.VRChat.Log/blob/main/Koturn.VRChat.Log/VRCCoreLogParser.cs"
